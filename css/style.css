@@ -1,0 +1,852 @@
+/* ==========================================================================
+   1. СИСТЕМНЫЕ НАСТРОЙКИ И ТИПОГРАФИКА
+   ========================================================================== */
+:root {
+    --primary-pink: #f48fb1;
+    --accent-lavender: #ce93d8;
+    --text-dark: #4a3b45;
+    --text-muted: #806b77;
+    
+    --sky-gradient: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 55%, #e8eaf6 100%);
+    
+    --font-serif: 'Playfair Display', serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-sans: 'Montserrat', sans-serif;
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background: var(--sky-gradient);
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    font-weight: 300;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.container--narrow {
+    max-width: 700px;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+
+/* Звезды */
+.stars-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 110px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 150px 190px, #fff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Сверкание курсора */
+#sparkle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1002;
+}
+
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(244, 143, 177, 0.8);
+    pointer-events: none;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   2. КОМПАКТНЫЕ СЕКЦИИ И ОФОРМЛЕНИЕ КАРТОЧЕК
+   ========================================================================== */
+.section {
+    padding: 60px 0; /* КОМПАКТНЫЕ ОТСТУПЫ НА ДЕСКТОПЕ */
+    position: relative;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.section__title {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.section__subtitle-script {
+    font-family: var(--font-script);
+    font-size: 2.8rem;
+    color: var(--primary-pink);
+    text-transform: none;
+    margin-top: -15px;
+    line-height: 1;
+}
+
+.section__decor {
+    width: 40px;
+    height: 1px;
+    background-color: var(--primary-pink);
+    margin: 15px auto 30px auto;
+}
+
+/* Glassmorphism Карточка */
+.glass-card {
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 50px 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(244, 143, 177, 0.05);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 35px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--primary-pink);
+    color: var(--text-dark);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn:hover {
+    background-color: var(--primary-pink);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(244, 143, 177, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. НАВИГАЦИОННАЯ ПАНЕЛЬ И МОБИЛЬНОЕ МЕНЮ
+   ========================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__logo {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: 2px;
+    z-index: 1001; /* Поверх выезжающего меню */
+}
+
+/* Стили меню на мобильных (оверлей) */
+.nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Скрыто справа */
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 999;
+}
+
+/* Состояние при открытии меню */
+.nav.is-active {
+    transform: translateX(-100%); /* Выезжает на весь экран */
+}
+
+.nav__link {
+    font-size: 1.3rem; /* Крупнее на телефонах */
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.nav__link:hover {
+    color: var(--primary-pink);
+}
+
+/* Декор внизу меню */
+.nav__decor-mobile {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    color: var(--primary-pink);
+    font-weight: 300;
+    margin-top: 30px;
+    opacity: 0.3;
+}
+
+/* Кнопка Гамбургера */
+.nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001; /* Поверх меню */
+}
+
+.nav-toggle__burger {
+    position: relative;
+    width: 22px;
+    height: 2px;
+    background-color: var(--primary-pink);
+    transition: var(--transition-smooth);
+}
+
+.nav-toggle__burger::before,
+.nav-toggle__burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-pink);
+    transition: var(--transition-smooth);
+}
+
+.nav-toggle__burger::before { top: -7px; }
+.nav-toggle__burger::after { bottom: -7px; }
+
+/* Анимация перехода в крестик */
+.nav-toggle.is-active .nav-toggle__burger {
+    background-color: transparent;
+}
+
+.nav-toggle.is-active .nav-toggle__burger::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.nav-toggle.is-active .nav-toggle__burger::after {
+    transform: rotate(-45deg);
+    bottom: 0;
+}
+
+/* Запрет скролла */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   4. СИСТЕМА ДРЕЙФУЮЩИХ ФОНОВЫХ ОБЛАКОВ И СЕРДЕЦ
+   ========================================================================== */
+.drifting-clouds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.drifting-cloud {
+    position: absolute;
+    background-image: url('../img/oblako-pink.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.28;
+    will-change: transform;
+}
+
+.bg-cloud, .bg-heart {
+    position: absolute;
+    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 2;
+    will-change: transform, opacity;
+}
+
+.bg-cloud {
+    background-image: url('../img/oblako-pink.png');
+    opacity: 0.45;
+}
+
+.bg-heart {
+    background-image: url('../img/hart-pink.png');
+    opacity: 0.4;
+}
+
+/* Координаты точечных украшений */
+.bg-cloud--inv1 { left: 3%; top: 8%; width: 160px; height: 110px; }
+.bg-heart--inv2 { right: 5%; bottom: 5%; width: 85px; height: 85px; }
+.bg-heart--time1 { left: 4%; top: 30%; width: 90px; height: 90px; }
+.bg-cloud--time2 { right: 3%; top: 5%; width: 150px; height: 100px; }
+.bg-cloud--loc1 { left: 5%; bottom: 8%; width: 170px; height: 120px; }
+.bg-heart--loc2 { right: 6%; top: 10%; width: 80px; height: 80px; }
+.bg-heart--rsvp1 { left: 3%; top: 12%; width: 90px; height: 90px; }
+.bg-cloud--rsvp2 { right: 4%; bottom: 12%; width: 150px; height: 105px; }
+
+/* ==========================================================================
+   5. HERO СЕКЦИЯ
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cloud-parallax {
+    position: absolute;
+    width: 45%;
+    max-width: 600px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.95;
+    transition: transform 0.1s ease-out;
+}
+
+.cloud-parallax--left {
+    left: -10%;
+    top: 35%;
+}
+
+.cloud-parallax--right {
+    right: -10%;
+    top: 15%;
+    transform: scaleX(-1);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.heart-cloud-wrapper {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 10px auto;
+    filter: drop-shadow(0 0 35px rgba(244, 143, 177, 0.45));
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-cloud {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    will-change: transform;
+}
+
+.hero__suptitle {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 5px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.hero__title {
+    font-size: clamp(2.4rem, 8vw, 3.8rem);
+    color: var(--text-dark);
+    line-height: 1.15;
+}
+
+.hero__amp {
+    font-family: var(--font-script);
+    font-size: 1.1em;
+    color: var(--primary-pink);
+}
+
+.hero__date {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* Стилизация таймера */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.countdown__item {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 8px 12px;
+    min-width: 65px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(244, 143, 177, 0.08);
+}
+
+.countdown__num {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.countdown__label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Скролл индикатор */
+.hero__scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.hero__scroll-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.hero__scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--primary-pink), transparent);
+    animation: scroll-anim 2s infinite;
+}
+
+@keyframes scroll-anim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ==========================================================================
+   6. ДЕТАЛИ И ПРОГРАММА ПОЛЕТА (ВЕРСТКА ПО СКРИНШОТУ 4)
+   ========================================================================== */
+.invitation-text p {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.invitation-text__highlight {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--primary-pink);
+    margin-top: 35px;
+}
+
+/* Овальные горизонтальные карточки */
+.timeline-clouds {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    width: 100%;
+}
+
+.timeline-cloud {
+    width: 100%;
+    max-width: 330px;
+    height: 170px;
+    border-radius: 50% / 50%;
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(244, 143, 177, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 8px 20px rgba(244, 143, 177, 0.08));
+    transition: var(--transition-smooth);
+    position: relative;
+    padding: 20px 40px;
+}
+
+.timeline-cloud:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(244, 143, 177, 0.15);
+}
+
+.timeline-cloud__inner {
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.timeline-cloud__time {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--primary-pink);
+    font-weight: 400;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.timeline-cloud__title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.timeline-cloud__desc {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+/* ==========================================================================
+   7. RSVP ФОРМА
+   ========================================================================== */
+.rsvp-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-input {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--primary-pink);
+    padding: 12px;
+    color: var(--text-dark);
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.form-input::placeholder {
+    color: rgba(74, 59, 69, 0.4);
+}
+
+.form-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent-lavender);
+}
+
+.form-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+.radio-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* align-items: center; */
+}
+
+.radio-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    user-select: none;
+    color: var(--text-muted);
+}
+
+.radio-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.radio-checkmark {
+    position: absolute;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    border: 1px solid var(--primary-pink);
+    border-radius: 50%;
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.radio-container:hover .radio-checkmark {
+    border-color: var(--accent-lavender);
+}
+
+.radio-container input:checked ~ .radio-checkmark {
+    background-color: var(--primary-pink);
+    border-color: var(--primary-pink);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Ошибки */
+.form-input.is-invalid {
+    border-bottom-color: #d9534f;
+}
+
+.error-msg {
+    color: #d9534f;
+    font-size: 0.8rem;
+    display: none;
+    margin-top: 5px;
+}
+
+.form-input.is-invalid ~ .error-msg {
+    display: block;
+}
+
+.form-status {
+    padding: 10px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+.form-status--success { color: #5cb85c; }
+.form-status--error { color: #d9534f; }
+
+/* Footer */
+.footer {
+    padding: 60px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.footer__text {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--primary-pink);
+}
+
+/* ==========================================================================
+   8. АДАПТИВНОСТЬ И СЖАТИЕ МОБИЛЬНЫХ ОТСТУПОВ
+   ========================================================================== */
+@media (max-width: 767px) {
+    /* Сверхкомпактные отступы на смартфонах */
+    .section {
+        padding: 30px 0;
+        min-height: auto;
+    }
+    .hero {
+        height: 100vh;
+    }
+    .glass-card {
+        padding: 30px 15px; /* Аккуратный зажим контента */
+        border-radius: 18px;
+    }
+    .timeline-clouds {
+        gap: 15px; /* Тight-gaps */
+    }
+    .section__decor {
+        margin: 10px auto 20px auto;
+    }
+    .countdown {
+        gap: 8px;
+        margin-top: 15px;
+    }
+    .countdown__item {
+        min-width: 50px;
+        padding: 6px 8px;
+    }
+    .countdown__num {
+        font-size: 1.1rem;
+    }
+    .bg-cloud, .bg-heart {
+        opacity: 0.18; /* Мягкое просвечивание для идеального контраста */
+        transform: scale(0.6);
+    }
+
+    /* На мобильной версии шапка не скрывается, а аккуратно выстраивается по ширине */
+    .header {
+        padding: 10px 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    /* Скрываем бургер на десктопах */
+    .nav-toggle {
+        display: none;
+    }
+
+    /* Скрываем мобильную монограмму */
+    .nav__decor-mobile {
+        display: none;
+    }
+
+    /* Возвращаем стандартное горизонтальное меню */
+    .nav {
+        position: static;
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        flex-direction: row;
+        gap: 25px;
+        transform: none !important;
+        z-index: auto;
+    }
+
+    .nav__link {
+        font-size: 0.8rem;
+    }
+
+    .radio-stack {
+        flex-direction: column;
+        /* justify-content: center; */
+        gap: 30px;
+    }
+
+    .timeline-clouds {
+        flex-direction: row; /* Горизонтальный ряд на ПК */
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* ==========================================================================
+   СТИЛИ КАСTОМНЫХ ЧЕКБОКСОВ RSVP ФОРМЫ
+   ========================================================================== */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+@media (min-width: 576px) {
+    .checkbox-grid {
+        grid-template-columns: 1fr 1fr; /* Две колонки на больших экранах */
+    }
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 32px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    user-select: none;
+    color: var(--text-muted);
+    text-align: left;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkbox-checkmark {
+    position: absolute;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    border: 1px solid var(--primary-pink);
+    border-radius: 4px; /* Чекбоксы скруглены */
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.checkbox-container:hover .checkbox-checkmark {
+    border-color: var(--accent-lavender);
+}
+
+.checkbox-container input:checked ~ .checkbox-checkmark {
+    background-color: var(--primary-pink);
+    border-color: var(--primary-pink);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Выравнивание подписей по левому краю в форме */
+.form-label.text-left {
+    text-align: left;
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Настройки Open Graph (Превью ссылки в мессенджерах) -->
+    <meta property="og:title" content="Приглашение в облака — Свадьба Михаила и Алисы">
+    <meta property="og:description" content="Будем рады разделить с вами этот особенный день! 24 сентября 2026.">
+    <meta property="og:type" content="website">
+    
+    <!-- Замените "https://yourdomain.com" на реальный адрес вашего сайта после публикации на хостинге -->
+    <meta property="og:url" content="https://yourdomain.com/"> 
+    <meta property="og:image" content="https://yourdomain.com/img/hart-pink.png"> 
+    
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <title>Приглашение в облака — Свадьба М &amp; А</title>
+    
+    <!-- Google Fonts: Playfair Display (премиальный антиква), Great Vibes (свадебный каллиграфический), Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Контейнер для проплывающих через весь экран облаков -->
+    <div class="drifting-clouds-container">
+        <div class="drifting-cloud dc-1"></div>
+        <div class="drifting-cloud dc-2"></div>
+        <div class="drifting-cloud dc-3"></div>
+    </div>
+
+    <!-- Контейнер для волшебных искр за курсором -->
+    <div id="sparkle-container"></div>
+
+
+<!-- Навигация -->
+    <header class="header">
+        <a href="#hero" class="header__logo">М &amp; А</a>
+        
+        <!-- Кнопка-гамбургер для мобильных устройств -->
+        <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+            <span class="nav-toggle__burger"></span>
+        </button>
+
+        <!-- Навигационное меню (добавлен id="main-nav" для корректной связи со скриптом) -->
+        <nav class="nav" id="main-nav">
+            <a href="#invitation" class="nav__link">Приглашение</a>
+            <a href="#timeline" class="nav__link">Программа</a>
+            <a href="#location" class="nav__link">Где мы?</a>
+            <a href="#rsvp" class="nav__link">RSVP</a>
+            <div class="nav__decor-mobile">М &amp; А</div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1️⃣ HERO SECTION -->
+        <section id="hero" class="hero">
+            <div class="stars-bg"></div>
+
+            <!-- Декоративные параллакс-облака -->
+            <img src="img/oblako-pink.png" alt="Облако" class="cloud-parallax cloud-parallax--left">
+            <img src="img/hart-pink.png" alt="Сердце" class="cloud-parallax cloud-parallax--right">
+
+            <div class="hero__content">
+                <div class="heart-cloud-wrapper">
+                    <img src="img/hart-pink.png" alt="Облачное сердце" class="heart-cloud">
+                </div>
+                
+                <div class="hero__text">
+                    <span class="hero__suptitle">SAVE THE DATE</span>
+                    <h1 class="hero__title">Михаил <span class="hero__amp">&amp;</span> Алиса</h1>
+                    <p class="hero__date">24.09.2026</p>
+
+                    <!-- Обратный таймер -->
+                    <div class="countdown animate" data-animation="scaleIn" data-delay="0.4" id="countdown" data-date="2026-09-24T16:00:00">
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="days">00</span>
+                            <span class="countdown__label">дней</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="hours">00</span>
+                            <span class="countdown__label">часов</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="minutes">00</span>
+                            <span class="countdown__label">минут</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="seconds">00</span>
+                            <span class="countdown__label">секунд</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__scroll-down">
+                <span class="hero__scroll-label">Листайте вниз</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- 2️⃣ INVITATION TEXT -->
+        <section id="invitation" class="section">
+            <div class="bg-cloud bg-cloud--inv1"></div>
+            <div class="bg-heart bg-heart--inv2"></div>
+
+            <div class="container container--narrow">
+                <div class="glass-card text-center" id="invitation-card">
+                    <h2 class="section__title">Наша история</h2>
+                    <p class="section__subtitle-script">в облаках</p>
+                    <div class="section__decor"></div>
+                    
+                    <div class="invitation-text">
+                        <p>Есть мгновения, когда земля уходит из-под ног, и ты чувствуешь, будто паришь на седьмом небе от счастья. Именно это произошло с нами.</p>
+                        <p>Мы хотим разделить это легкое, воздушное и бесконечно нежное чувство с вами. Приглашаем вас стать свидетелями начала нашего нового совместного полета!</p>
+                        <p class="invitation-text__highlight">Ждем вас в нашем облаке любви!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3️⃣ EVENT TIMELINE (Овальные карточки по скриншоту) -->
+        <section id="timeline" class="section">
+            <div class="bg-heart bg-heart--time1"></div>
+            <div class="bg-cloud bg-cloud--time2"></div>
+
+            <div class="container text-center">
+                <h2 class="section__title">Программа полета</h2>
+                <div class="section__decor"></div>
+
+                <div class="timeline-clouds">
+                    <!-- Шаг 1 -->
+                    <div class="timeline-cloud animate" data-animation="scaleIn" data-delay="0.1">
+                        <div class="timeline-cloud__inner">
+                            <span class="timeline-cloud__time">15:30</span>
+                            <h3 class="timeline-cloud__title">Сбор гостей</h3>
+                            <p class="timeline-cloud__desc">Легкие коктейли и нежные закуски на веранде</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="timeline-cloud animate" data-animation="scaleIn" data-delay="0.2">
+                        <div class="timeline-cloud__inner">
+                            <span class="timeline-cloud__time">16:30</span>
+                            <h3 class="timeline-cloud__title">Церемония</h3>
+                            <p class="timeline-cloud__desc">Клятвы в окружении цветов и воздушного декора</p>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="timeline-cloud animate" data-animation="scaleIn" data-delay="0.3">
+                        <div class="timeline-cloud__inner">
+                            <span class="timeline-cloud__time">18:00</span>
+                            <h3 class="timeline-cloud__title">Праздничный ужин</h3>
+                            <p class="timeline-cloud__desc">Веселье, танцы и гастрономическое удовольствие</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4️⃣ LOCATION -->
+        <section id="location" class="section">
+            <div class="bg-cloud bg-cloud--loc1"></div>
+            <div class="bg-heart bg-heart--loc2"></div>
+
+            <div class="container container--narrow text-center">
+                <div class="glass-card" id="location-card">
+                    <h2 class="section__title">Где всё произойдет?</h2>
+                    <div class="section__decor"></div>
+                    <p class="location-address">Загородный особняк «Вилла Небо»<br>ул. Облачная, д. 77, Солнечногорск</p>
+                    
+                    <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn">Построить маршрут</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5️⃣ RSVP FORM -->
+        <section id="rsvp" class="section">
+            <div class="bg-heart bg-heart--rsvp1"></div>
+            <div class="bg-cloud bg-cloud--rsvp2"></div>
+
+            <div class="container container--narrow text-center">
+                <div class="glass-card" id="rsvp-card">
+                    
+                    <h2 class="section__title">Подтвердите участие</h2>
+                    <p class="rsvp-sub">Пожалуйста, ответьте нам до 1 сентября 2026 года</p>
+                    
+                    <form id="rsvp-form" action="https://formsubmit.co/ajax/your_email@domain.com" method="POST" class="form" novalidate>
+                        <input type="hidden" name="_subject" value="RSVP: Облачная свадьба">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <!-- Имя и Фамилия -->
+                        <div class="form-group">
+                            <label for="name" class="form-label text-left">Ваше Имя и Фамилия *</label>
+                            <input type="text" id="name" name="Имя и Фамилия" class="form-input" placeholder="Екатерина Петрова" required>
+                            <span class="error-msg">Пожалуйста, укажите имя и фамилию</span>
+                        </div>
+
+                        <!-- Присутствие -->
+                        <div class="form-group">
+                            <span class="form-label text-left">Ваше присутствие *</span>
+                            <div class="radio-stack">
+                                <label class="radio-container">
+                                    <input type="radio" name="Присутствие" value="Да, обязательно приеду" required>
+                                    <span class="radio-checkmark"></span>
+                                    Да, я обязательно приеду
+                                </label>
+                                <label class="radio-container">
+                                    <input type="radio" name="Присутствие" value="Приду с парой">
+                                    <span class="radio-checkmark"></span>
+                                    Приду с парой
+                                </label>
+                                <label class="radio-container">
+                                    <!-- Мы заменили value на "Не смогу быть с вами" для точного соответствия со скриптом -->
+                                    <input type="radio" name="Присутствие" value="Не смогу быть с вами">
+                                    <span class="radio-checkmark"></span>
+                                    Не смогу быть с вами
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ДОПОЛНИТЕЛЬНЫЕ ПОЛЯ (Изначально скрыты) -->
+                        <div id="optional-fields" style="display: none; overflow: hidden;">
+                            
+                            <!-- Имя пары -->
+                            <div class="form-group" id="partner-field" style="display: none; overflow: hidden;">
+                                <label for="partner_name" class="form-label text-left">Имя и Фамилия вашей пары *</label>
+                                <input type="text" id="partner_name" name="Имя Спутника" class="form-input" placeholder="Алексей Смирнов">
+                                <span class="error-msg">Пожалуйста, введите имя вашего спутника</span>
+                            </div>
+
+                            <!-- Дети -->
+                            <div class="form-group">
+                                <label for="children" class="form-label text-left">Будут ли с вами дети?</label>
+                                <input type="text" id="children" name="Будут ли дети" class="form-input" placeholder="Да, 2 ребёнка (7 и 10 лет)">
+                            </div>
+
+                            <!-- Алкоголь -->
+                            <div class="form-group">
+                                <span class="form-label text-left">Ваши предпочтения:</span>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Красное сухое вино">
+                                        <span class="checkbox-checkmark"></span>
+                                        Красное сухое вино
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Красное п/сл вино">
+                                        <span class="checkbox-checkmark"></span>
+                                        Красное п/сл вино
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Белое сухое вино">
+                                        <span class="checkbox-checkmark"></span>
+                                        Белое сухое вино
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Белое п/сл вино">
+                                        <span class="checkbox-checkmark"></span>
+                                        Белое п/сл вино
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Шампанское">
+                                        <span class="checkbox-checkmark"></span>
+                                        Шампанское
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Коньяк">
+                                        <span class="checkbox-checkmark"></span>
+                                        Коньяк
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Виски">
+                                        <span class="checkbox-checkmark"></span>
+                                        Виски
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" name="Напитки[]" value="Водка">
+                                        <span class="checkbox-checkmark"></span>
+                                        Водка
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-status" id="form-status" style="display: none;"></div>
+
+                        <button type="submit" class="btn btn--submit" id="submit-btn">
+                            <span class="btn__text">Отправить!</span>
+                            <span class="btn__loader" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer text-center">
+        <p class="footer__text">С любовью, Михаил &amp; Алиса</p>
+    </footer>
+
+    <script src="js/gsap.min.js"></script>
+    
+    <!-- 2. Затем подключаем локальный плагин ScrollTrigger -->
+    <script src="js/ScrollTrigger.min.js"></script>
+    
+    <!-- 3. И только после них подключаем ваш файл с анимациями main.js -->
+    <script src="js/main.js"></script>
+</body>
+</html>
